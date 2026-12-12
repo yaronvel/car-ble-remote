@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#0f1419" />
+  <title>Car BLE Remote</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Car Remote</h1>
+    <span class="version">v1.0.0</span>
+  </header>
+
+  <p class="status" id="status">Disconnected</p>
+
+  <div class="actions">
+    <button type="button" id="btn-connect" class="primary">Connect</button>
+    <button type="button" id="btn-disconnect" disabled>Disconnect</button>
+  </div>
+
+  <div class="pad" id="pad">
+    <button type="button" class="drive" data-cmd="F" id="btn-f">Forward</button>
+    <div class="mid">
+      <button type="button" class="drive" data-cmd="L" id="btn-l">Left</button>
+      <button type="button" class="stop" data-cmd="S" id="btn-s">Stop</button>
+      <button type="button" class="drive" data-cmd="R" id="btn-r">Right</button>
+    </div>
+    <button type="button" class="drive" data-cmd="B" id="btn-b">Back</button>
+  </div>
+
+  <details class="tuning" open>
+    <summary>Options</summary>
+    <label class="check">
+      <input type="checkbox" id="invert-fb" />
+      Invert forward / back
+    </label>
+    <label class="check">
+      <input type="checkbox" id="invert-lr" />
+      Invert left / right
+    </label>
+  </details>
+
+  <p class="hint">
+    Hold a direction to drive. Release to stop.<br />
+    Needs Web Bluetooth (Android Chrome, or Bluefy on iPhone).
+  </p>
+
+  <pre id="log" class="log"></pre>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
