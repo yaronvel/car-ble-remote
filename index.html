@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
   <meta name="theme-color" content="#0f1419" />
   <title>Car BLE Remote</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=1.0.2" />
 </head>
 <body>
   <header>
     <h1>Car Remote</h1>
-    <span class="version">v1.0.1</span>
+    <span class="version">v1.0.2</span>
   </header>
 
   <p class="status" id="status">Disconnected</p>
@@ -18,6 +18,10 @@
   <div class="actions">
     <button type="button" id="btn-connect" class="primary">Connect</button>
     <button type="button" id="btn-disconnect" disabled>Disconnect</button>
+  </div>
+
+  <div class="actions">
+    <button type="button" id="btn-test" disabled>Test Forward</button>
   </div>
 
   <div class="pad" id="pad">
@@ -43,12 +47,13 @@
   </details>
 
   <p class="hint">
+    First tap <b>Test Forward</b> and check the log.<br />
     Hold a direction to drive. Release to stop.<br />
-    Needs Web Bluetooth (Android Chrome, or Bluefy on iPhone).
+    iPhone: use Bluefy (Safari has no Web Bluetooth).
   </p>
 
   <pre id="log" class="log"></pre>
 
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app.js?v=1.0.2"></script>
 </body>
 </html>
