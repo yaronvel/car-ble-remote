@@ -1,9 +1,29 @@
 const SERVICE_UUID = "c45a1000-65cc-46ed-a550-a30373a92e46";
 const COMMAND_UUID = "c45a1001-65cc-46ed-a550-a30373a92e46";
 const DEVICE_NAME = "Yaron-BLE";
-const KEEP_MS = 200; // firmware lease is ~550ms
+const KEEP_MS = 280; // firmware lease is ~550ms; with-response writes are slower
 
 const encoder = new TextEncoder();
+
+/** Prefer write-with-response (needed on iPhone); fall back for Android-only chars. */
+async function writeCommand(bytes) {
+  if (!characteristic) throw new Error("Not connected");
+  const props = characteristic.properties || {};
+  if (props.write) {
+    await characteristic.writeValue(bytes);
+    return;
+  }
+  if (props.writeWithoutResponse) {
+    await characteristic.writeValueWithoutResponse(bytes);
+    return;
+  }
+  // Last resort: try with response, then without.
+  try {
+    await characteristic.writeValue(bytes);
+  } catch {
+    await characteristic.writeValueWithoutResponse(bytes);
+  }
+}
 
 const els = {
   status: document.getElementById("status"),
@@ -54,7 +74,7 @@ function mapCmd(cmd) {
 async function send(cmd) {
   if (!characteristic) return;
   const payload = mapCmd(cmd);
-  await characteristic.writeValueWithoutResponse(encoder.encode(payload));
+  await writeCommand(encoder.encode(payload));
   return payload;
 }
 

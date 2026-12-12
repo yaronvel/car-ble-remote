@@ -15,6 +15,7 @@ Live page: **https://yaronvel.github.io/car-ble-remote/**
 
 - Web Bluetooth browser (Android Chrome recommended)
 - On iPhone, try [Bluefy](https://apps.apple.com/app/bluefy-web-ble-browser/id1492822185) — Safari does not support Web Bluetooth
+- Writes use GATT write-with-response when available (needed for iPhone); Android still works
 
 ## BLE protocol
 
